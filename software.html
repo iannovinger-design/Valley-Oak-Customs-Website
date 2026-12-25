@@ -139,24 +139,43 @@
           <div class="product-copy">
             <p class="product-lead">ShopCam turns a Raspberry Pi 4 and up to two USB cameras into a workshop time-lapse recorder. Preview both views in your browser. Record each camera independently, or start a linked session with a shared capture schedule and a separate MP4 for each view.</p>
             <p>ShopCam is free and open-source. Preview, recording, snapshots, rendering, and playback run locally on the Pi. No cloud account or subscription is required.</p>
-            <p>For a fresh install, download the ready-to-flash Raspberry Pi image. Public Beta 1 users can keep their existing card and use the signed incremental update after the one-time trust setup.</p>
+            <h3>Install ShopCam on a new card</h3>
             <div class="download-actions">
-              <a class="button primary" href="https://github.com/iannovinger-design/voc-shopcam/releases/tag/v0.6.12">Download ShopCam 0.6.12 on GitHub</a>
-              <a class="text-link" href="https://github.com/iannovinger-design/voc-shopcam/tree/v0.6.12">Browse the source</a>
+              <a class="button primary" aria-describedby="shopcam-download-details" href="https://github.com/iannovinger-design/voc-shopcam/releases/download/v0.6.12/ShopCam-0.6.12-Pi4.img.zst">Download ShopCam</a>
             </div>
+            <p id="shopcam-download-details">Version 0.6.12 · Raspberry Pi 4 image · 1.15 GB</p>
+            <p><strong>You’ll need</strong> a Raspberry Pi 4 Model B with a power supply, one or two USB webcams, a spare microSD card (32 GB recommended), and Ethernet for first setup.</p>
+            <ol>
+              <li>Open <a class="text-link" href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a> on your computer. Choose <strong>Raspberry Pi 4 → Use custom</strong> and select the downloaded file. Select your spare card and write the image. <strong>This erases that card.</strong></li>
+              <li>Put the card in the Pi, plug in Ethernet and your camera, and power it on. Find the Pi’s address in your router’s device list and open it in your browser.</li>
+              <li>Create your ShopCam account and check the camera preview. To switch to Wi-Fi, use <strong>System → Network Settings</strong>.</li>
+            </ol>
           </div>
 
-          <div id="shopcam-signing" class="purchase-note shopcam-signing">
-            <h3>Verify ShopCam’s release signing key</h3>
-            <p>Before setting up update trust on Public Beta 1, compare the downloaded public key and trust helper with the values published here by Valley Oak Customs. The matching files and upgrade instructions are on the GitHub release page.</p>
-            <dl>
-              <dt>Production Ed25519 public key fingerprint (SHA-256 of DER)</dt>
-              <dd><code>196d04f96de94d114cd673581613e0d0176b4d16142b463e8d0702456d92870f</code></dd>
-              <dt><code>install_beta1_release_trust.py</code> (SHA-256)</dt>
-              <dd><code>01c982b95e25871780fb074af4612809aa90059e14c431b767d688e00fba82cb</code></dd>
-            </dl>
-          </div>
+          <section class="product-copy" aria-labelledby="shopcam-update-title">
+            <h3 id="shopcam-update-title">Already running ShopCam?</h3>
+            <p>Keep your existing microSD card. When recording and rendering are finished, open <strong>System → Maintenance and updates</strong>. Select <strong>Beta</strong>, then <strong>Check for updates</strong>. If ShopCam offers an update, choose <strong>Install verified update</strong>.</p>
+            <p>If you’re on <strong>Public Beta 1 (0.6.7)</strong> and haven’t set up signed updates, follow the <a class="text-link" href="https://github.com/iannovinger-design/voc-shopcam/blob/main/PUBLIC-BETA-1-UPGRADE.md">one-time Beta 1 trust setup</a> first. It tells ShopCam which signing key to trust.</p>
+            <div id="shopcam-signing" class="purchase-note shopcam-signing">
+              <h4>Verify ShopCam’s release signing key</h4>
+              <p>Before the Beta 1 trust setup, compare the downloaded key fingerprint and trust helper checksum with these values published by Valley Oak Customs.</p>
+              <dl>
+                <dt>Production Ed25519 public key fingerprint (SHA-256 of DER)</dt>
+                <dd><code>196d04f96de94d114cd673581613e0d0176b4d16142b463e8d0702456d92870f</code></dd>
+                <dt><code>install_beta1_release_trust.py</code> (SHA-256)</dt>
+                <dd><code>01c982b95e25871780fb074af4612809aa90059e14c431b767d688e00fba82cb</code></dd>
+              </dl>
+            </div>
+          </section>
         </div>
+
+        <nav class="shopcam-resources" aria-label="ShopCam release and support links">
+          <a class="text-link" href="https://github.com/iannovinger-design/voc-shopcam/tree/v0.6.12">Source code</a>
+          <a class="text-link" href="https://github.com/iannovinger-design/voc-shopcam/releases/tag/v0.6.12">Release notes</a>
+          <a class="text-link" href="https://github.com/iannovinger-design/voc-shopcam/releases/download/v0.6.12/SHA256SUMS.txt">Checksums</a>
+          <a class="text-link" href="#shopcam-signing">Signing verification</a>
+          <a class="text-link" href="https://github.com/iannovinger-design/voc-shopcam/issues/new?template=bug.yml">Report an issue</a>
+        </nav>
 
         <div class="software-gallery shopcam-gallery" aria-label="VOC ShopCam 0.6.12 screenshots">
           <figure class="software-shot software-shot-main">

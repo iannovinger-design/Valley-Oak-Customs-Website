@@ -1128,6 +1128,13 @@ svg.footer-icon {
   color: #704021;
 }
 
+.shopcam-resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-top: 24px;
+}
+
 /* Unlisted Design Manager tester page */
 .tester-hero {
   display: grid;
