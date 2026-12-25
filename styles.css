@@ -1096,6 +1096,38 @@ svg.footer-icon {
   }
 }
 
+.shopcam-signing {
+  align-self: start;
+  margin-top: 0;
+  min-width: 0;
+}
+
+.shopcam-signing dt {
+  font-weight: 700;
+}
+
+.shopcam-signing dd {
+  margin: 4px 0 14px;
+  overflow-wrap: anywhere;
+}
+
+.shopcam-signing dt code {
+  overflow-wrap: anywhere;
+}
+
+.shopcam-gallery {
+  position: static;
+  margin-top: 28px;
+}
+
+#shopcam .download-actions {
+  min-width: 0;
+}
+
+#shopcam .text-link {
+  color: #704021;
+}
+
 /* Unlisted Design Manager tester page */
 .tester-hero {
   display: grid;
