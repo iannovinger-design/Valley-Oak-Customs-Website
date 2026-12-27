@@ -7,7 +7,7 @@ The Phase 7 release candidate includes the dedicated Product Inquiry Function an
 ## Files
 
 - `index.html` is the public website.
-- `software.html` is the multi-product software landing page.
+- `software.html` is the software overview and source for both product sections. The staging build uses `tools/render-software.mjs` to publish the dedicated product pages with their own sharing metadata.
 - `software.js` reads the latest stable Design Manager release from GitHub's public Releases API and falls back safely to the official releases page.
 - `assets/software/design-manager-latest.json` is the stable update endpoint consumed by Design Manager's manual Check for Updates action.
 - `thanks.html` is the quote form success page.
@@ -26,6 +26,8 @@ The Phase 7 release candidate includes the dedicated Product Inquiry Function an
 ## Local editing
 
 Serve the repository root with any static HTTP server. Do not open the pages only as `file://` URLs because redirects, forms, and browser security behavior differ from Netlify. Review changes on a branch, then merge to `main`; Netlify should deploy `main` automatically after the existing project is connected.
+
+To preview the generated software pages, run `node tools/stage-public.mjs` in a clean checkout without an existing `.public-site` directory, then run `node tools/preview-local.mjs`. Open `/software`, `/software/design-manager`, or `/software/shopcam` on the printed local address.
 
 No GitHub token belongs in browser JavaScript. Public software-release metadata is read anonymously from the approved public releases repository.
 

@@ -898,6 +898,11 @@ svg.footer-icon {
   background: #f4efe5;
 }
 
+.software-overview-link {
+  display: inline-block;
+  margin-bottom: 24px;
+}
+
 .product-heading {
   display: flex;
   gap: 32px;
@@ -906,6 +911,7 @@ svg.footer-icon {
   margin-bottom: 42px;
 }
 
+.product-heading h1,
 .product-heading h2 {
   font-size: clamp(2.35rem, 5vw, 4.8rem);
 }

@@ -9,7 +9,7 @@ import { catalogRevision } from "../netlify/functions/lib/product-inquiry-core.m
 
 const read = path => readFile(new URL("../" + path, import.meta.url), "utf8");
 
-test("production staging hashes public listing files and excludes the marker from previews", async t => {
+test("staging publishes software pages and limits the listing marker to production", async t => {
   const fixture = await mkdtemp(path.join(tmpdir(), "voc-public-stage-"));
   t.after(() => rm(fixture, { recursive: true, force: true }));
   const files = await readdir(new URL("../", import.meta.url));
@@ -35,6 +35,33 @@ test("production staging hashes public listing files and excludes the marker fro
   await rm(output, { recursive: true });
   build("deploy-preview");
   await assert.rejects(stat(markerFile), { code: "ENOENT" });
+
+  const overview = await readFile(path.join(output, "software.html"), "utf8");
+  const sitemap = await readFile(path.join(output, "sitemap.xml"), "utf8");
+  const routes = (await read("netlify.toml")).replaceAll("\r\n", "\n");
+  for (const [slug, product, image] of [
+    ["design-manager", "Valley Oak Design Manager", "design-manager-v1.6-library.png"],
+    ["shopcam", "VOC ShopCam", "shopcam-0.6.12-dual-preview.png"],
+  ]) {
+    const route = "/software/" + slug;
+    const url = "https://valleyoakcustoms.com" + route;
+    const html = await readFile(path.join(output, "software", slug + ".html"), "utf8");
+    const head = html.split("</head>")[0];
+    assert.ok(overview.includes(`href="${route}"`));
+    assert.ok(overview.includes(`<section id="${slug}"`));
+    assert.ok(routes.includes(`from = "${route}"\n  to = "${route}.html"\n  status = 200`));
+    assert.ok(sitemap.includes(`<loc>${url}</loc>`));
+    assert.ok(head.includes(`<title>${product}`));
+    assert.ok(head.includes(`property="og:title" content="${product}`));
+    assert.match(head, /name="description" content="[^"]+"/);
+    assert.match(head, /property="og:description" content="[^"]+"/);
+    assert.ok(head.includes(`rel="canonical" href="${url}"`));
+    assert.ok(head.includes(`property="og:url" content="${url}"`));
+    assert.ok(head.includes(`property="og:image" content="https://valleyoakcustoms.com/assets/software/${image}"`));
+    assert.ok((await stat(path.join(output, "assets", "software", image))).isFile());
+    assert.ok(html.includes('href="/software">All software</a>'));
+    assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1);
+  }
 });
 
 test("only the Product Inquiry entry is packaged as a Netlify Function", async () => {
