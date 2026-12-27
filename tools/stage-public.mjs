@@ -3,6 +3,7 @@ import { cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderShop } from "./render-shop.mjs";
+import { renderSoftwarePages } from "./render-software.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const output = path.join(root, ".public-site");
@@ -31,6 +32,10 @@ for (const file of [...files, "assets", ...(productPages.length ? ["products"] :
 const [shop, home, catalog] = await Promise.all(["shop.html", "index.html", "product-inquiry-catalog.json"]
   .map(file => readFile(path.join(root, file), "utf8")));
 await writeFile(path.join(output, "shop.html"), await renderShop(shop, home, JSON.parse(catalog), output), { flag: "wx" });
+const software = await readFile(path.join(output, "software.html"), "utf8");
+await mkdir(path.join(output, "software"));
+await Promise.all(renderSoftwarePages(software).map(([file, html]) =>
+  writeFile(path.join(output, file), html, { flag: "wx" })));
 if (process.env.NETLIFY === "true" && process.env.CONTEXT === "production") {
   const commit = process.env.COMMIT_REF;
   if (!/^[a-f0-9]{40}$/.test(commit ?? "")) throw new Error("A Netlify production build commit is required.");

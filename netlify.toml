@@ -95,6 +95,16 @@
   status = 200
 
 [[redirects]]
+  from = "/software/design-manager"
+  to = "/software/design-manager.html"
+  status = 200
+
+[[redirects]]
+  from = "/software/shopcam"
+  to = "/software/shopcam.html"
+  status = 200
+
+[[redirects]]
   from = "/software/tester"
   to = "/software-tester.html"
   status = 200
