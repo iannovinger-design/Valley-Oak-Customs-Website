@@ -8,7 +8,7 @@ const products = {
   },
   shopcam: {
     title: "VOC ShopCam — Free, Open-Source Workshop Time-Lapse Software",
-    description: "Record your laser, CNC and fabrication projects using a Raspberry Pi and USB cameras. Browser-based control, automatic video rendering and recording management. Built by a maker, for makers.",
+    description: "Record workshop time-lapses on a Raspberry Pi 4 with up to two USB or local MJPEG cameras. ShopCam Public Beta 3 adds network cameras and signed browser update uploads.",
     image: "shopcam-0.6.12-dual-preview.png",
     imageAlt: "VOC ShopCam showing two live workshop camera previews",
   },
