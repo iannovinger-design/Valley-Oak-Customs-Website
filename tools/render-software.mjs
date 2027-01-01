@@ -8,7 +8,7 @@ const products = {
   },
   shopcam: {
     title: "VOC ShopCam — Free, Open-Source Workshop Time-Lapse Software",
-    description: "Record workshop time-lapses on a Raspberry Pi 4 with up to two USB or local MJPEG cameras. ShopCam Public Beta 3 adds network cameras and signed browser update uploads.",
+    description: "Record workshop time-lapses on a Raspberry Pi 4 with up to two USB or local MJPEG cameras. ShopCam 0.7.4 shares live MJPEG streams and JPEG snapshots on your local network.",
     image: "shopcam-0.6.12-dual-preview.png",
     imageAlt: "VOC ShopCam showing two live workshop camera previews",
   },

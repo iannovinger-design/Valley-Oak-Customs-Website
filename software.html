@@ -131,7 +131,7 @@
           </div>
           <div class="release-badge">
             <span>Public Beta 3</span>
-            <strong>v0.7.0</strong>
+            <strong>v0.7.4</strong>
           </div>
         </div>
 
@@ -139,11 +139,14 @@
           <div class="product-copy">
             <p class="product-lead">ShopCam turns a Raspberry Pi 4 into a workshop time-lapse recorder with up to two cameras. Use USB webcams, compatible local HTTP MJPEG cameras, or one of each. Preview both views in your browser. Record each camera independently, or start a linked session with a shared capture schedule and a separate MP4 for each view.</p>
             <p>ShopCam is free and open-source. Preview, recording, snapshots, rendering, and playback run locally on the Pi. No cloud account or subscription is required.</p>
+            <h3>Share a camera on your local network</h3>
+            <p>In 0.7.4, copy a camera’s MJPEG stream or JPEG snapshot URL from <strong>System → LAN camera sharing</strong>. Use the stream in LightBurn or a browser, or the snapshot in PiLight’s native network camera setup. ShopCam allows two live streams across both cameras. Snapshots do not use a stream slot.</p>
+            <p>Sharing is on by default. Anyone who can reach the URLs can view the cameras without signing in. Keep them on a trusted local network, do not expose them to the internet, and turn off sharing in System if you do not need it.</p>
             <h3>Install ShopCam on a new card</h3>
             <div class="download-actions">
               <a class="button primary" aria-describedby="shopcam-download-details" href="https://github.com/iannovinger-design/voc-shopcam/releases/download/v0.7.0/ShopCam-0.7.0-Pi4.img.zst">Download ShopCam</a>
             </div>
-            <p id="shopcam-download-details">Version 0.7.0 · Raspberry Pi 4 image · 1.15 GB</p>
+            <p id="shopcam-download-details">0.7.0 starting image · Raspberry Pi 4 · 1.15 GB. After setup, update to 0.7.4 from System.</p>
             <p><strong>You’ll need</strong> a Raspberry Pi 4 Model B with a power supply, a USB webcam or compatible local MJPEG camera, a spare microSD card (32 GB recommended), and Ethernet for first setup.</p>
             <ol>
               <li>Open <a class="text-link" href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a> on your computer. Choose <strong>Raspberry Pi 4 → Use custom</strong> and select the downloaded file. Select your spare card and write the image. <strong>This erases that card.</strong></li>
@@ -155,7 +158,7 @@
           <section class="product-copy" aria-labelledby="shopcam-update-title">
             <h3 id="shopcam-update-title">Already running ShopCam?</h3>
             <p>Keep your existing microSD card. When recording and rendering are finished, open <strong>System → Maintenance and updates</strong>. Select <strong>Beta</strong>, then <strong>Check for updates</strong>. If ShopCam offers an update, choose <strong>Install verified update</strong>.</p>
-            <p>With Beta 3, you can also choose <strong>Upload signed update</strong> in the browser if you already have a signed update bundle. <strong>Roll back to previous release</strong> is available under Maintenance and updates.</p>
+            <p>You can also <a class="text-link" href="https://github.com/iannovinger-design/voc-shopcam/releases/download/v0.7.4/ShopCam-Beta-0.7.4-signed-update.zip">download the signed 0.7.4 update bundle</a> and choose <strong>Upload signed update</strong> in the browser. <strong>Roll back to previous release</strong> is available under Maintenance and updates.</p>
             <p>If you’re on <strong>Public Beta 1 (0.6.7)</strong> and haven’t set up signed updates, follow the <a class="text-link" href="https://github.com/iannovinger-design/voc-shopcam/releases/download/v0.7.0/PUBLIC-BETA-1-UPGRADE.md">one-time Beta 1 trust setup</a> first. It tells ShopCam which signing key to trust.</p>
             <div id="shopcam-signing" class="purchase-note shopcam-signing">
               <h4>Verify ShopCam’s release signing key</h4>
@@ -171,9 +174,10 @@
         </div>
 
         <nav class="shopcam-resources" aria-label="ShopCam release and support links">
-          <a class="text-link" href="https://github.com/iannovinger-design/voc-shopcam/tree/v0.7.0">Source code</a>
-          <a class="text-link" href="https://github.com/iannovinger-design/voc-shopcam/releases/tag/v0.7.0">Release notes</a>
-          <a class="text-link" href="https://github.com/iannovinger-design/voc-shopcam/releases/download/v0.7.0/SHA256SUMS.txt">Checksums</a>
+          <a class="text-link" href="https://github.com/iannovinger-design/voc-shopcam/tree/v0.7.4">Source code</a>
+          <a class="text-link" href="https://github.com/iannovinger-design/voc-shopcam/releases/tag/v0.7.4">Release notes</a>
+          <a class="text-link" href="https://github.com/iannovinger-design/voc-shopcam/releases/download/v0.7.4/SHA256SUMS.txt">Update checksums</a>
+          <a class="text-link" href="https://github.com/iannovinger-design/voc-shopcam/releases/download/v0.7.0/SHA256SUMS.txt">Starting image checksums</a>
           <a class="text-link" href="#shopcam-signing">Signing verification</a>
           <a class="text-link" href="https://github.com/iannovinger-design/voc-shopcam/issues/new?template=bug.yml">Report an issue</a>
         </nav>
